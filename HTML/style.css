@@ -1,0 +1,148 @@
+/* Resetando Margens e Preenchimentos */
+
+* {
+    margin: 0;
+    /* Remove as Margens Padrão */
+    padding: 0;
+    /* Remove o Preenchimento Padrão */
+    box-sizing: border-box;
+    /* Inclui Bordas e Preenchimentos no Tamanho Total do Elemento */
+
+}
+
+/* Estilos Gerais Da Pagina */
+body {
+    font-family: Arial, sans-serif;
+    /* Fonte Geral */
+    background-color: white;
+    /* Cor de Fundo Geral */
+
+    background-image: url("img/foto-de-alto-angulo-de-uma-bela-paisagem-ao-por-sol-na-cidade-de-nova-york-eua.jpg");
+    /* Caminho Da Sua Imagem */
+    background-size: cover;
+    /* Faz a Imagem Cobrir Toda a Area Da Tela */
+    background-position: center center;
+    /*Centraliza a Imagem */
+    background-attachment: fixed;
+    /* Faz a Imagem Ficar Fixa Durante o Rolar Da Pagina */
+    background-color: aqua;
+    display: flex;
+    /* Centraliza o Conteudo */
+    justify-content: center;
+    /* Alinha o Conteudo Horizontalmente */
+    align-items: center;
+    /* Alinha o Conteudo Verticalmente */
+    height: 100vh;
+    /* Faz a Pagina Ter a Altura Total Da Tela */
+
+}
+
+.perfil {
+    padding: 150px 100px;
+    /* Espaçamento Interno */
+    border-radius: 10px;
+    /* Bordas Arredondadas */
+    text-align: center;
+    /* Centraliza o Texto */
+    background: rgba(235, 235, 235, 0.1);
+    /* Fundo Semi-transparente */
+    backdrop-filter: blur(4px);
+    /* Efeito de Desfoque no Fundo */
+
+
+    .perfil__foto {
+        width: 100px;
+        /* Largura Da Foto */
+        height: 100px;
+        /* Altura Da Foto */
+        border-radius: 40% 40%;
+        /* Bordas Arredondadas */
+    }
+    h1, p{color: white}
+    /* Estilos Para o Titulo e Descricao */
+
+
+    a {
+        width: 220px;
+        /* Largura do Link */
+        height: 50px;
+        /* Altura do Link */
+        border: none;
+        /* Remove a Borda */
+        text-decoration: none;
+        /* Remove o Sublinhado */
+        padding: 10px 10px;
+        /* Preenchimento Interno */
+        outline: none;
+        /* Remove o Contorno */
+        color: #fff;
+        /* Cor do Texto */
+        background: #111;
+        /* Cor de Fundo */
+        cursor: pointer;
+        /* Cursor de Mão ao Passar o Mouse */
+        position: relative;
+        /* Necessário Para o Efeito de Hover */
+        z-index: 0;
+        /* Necessário Para o Efeito de Hover */
+        border-radius: 10px;
+        /* Bordas Arredondadas */
+    }
+    
+    a:before {
+        content: '';
+        /* serve como um pseudo-elemento */
+        background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+        /* Gradiente de Cores */
+        position: absolute;
+        top: -2px;
+        left:-2px;
+        background-size: 400%;
+        z-index: -1;
+        filter: blur(5px);
+        width: calc(100% + 4px);
+        height: calc(100% + 4px);
+        animation: glowing 20s linear infinite;
+        opacity: 0;
+        transition: opacity .3s ease-in-out;
+        border-radius: 10px;
+    }
+    
+    a:active {
+        color: #000
+    }
+    
+    a:active:after {
+        background: transparent;
+    }
+    
+    a:hover:before {
+        opacity: 1;
+    }
+    
+    a:after {
+        z-index: -1;
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: #111;
+        left: 0;
+        top: 0;
+        border-radius: 10px;
+    }
+    
+    @keyframes glowing {
+        0% { background-position: 0 0; }
+        50% { background-position: 400% 0; }
+        100% { background-position: 0 0; }
+    }
+}
+.perfil:hover {
+    transform: scale(1.05) rotate(-2deg);
+    /* Efeito de Zoom e Rotação ao Passar o Mouse */
+}
+.perfil{
+    transition: teransform 0.3s cubic-bezier(.68,-0.55,.27,1.55);
+
+}

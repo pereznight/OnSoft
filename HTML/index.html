@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- (rel) significa "relationship" (relação). 
+    Ele diz qual é a relação do arquivo que está sendo linkado com o HTML. -->
+
+    <!-- (href) significa "hyperlink reference" (referência de hiperlink). 
+         Ele mostra o caminho do arquivo que você quer usar. -->
+
+
+</head>
+<body>
+
+    <div class="perfil" id="perfil">
+        <!-- (id) é um identificador único para o elemento. 
+             Ele pode ser usado para aplicar estilos específicos ou para manipulação via JavaScript. -->
+        <!-- (class) é uma classe que pode ser usada para aplicar estilos comuns a vários elementos. -->
+        <!-- (class) e (id) são usados para estilizar e manipular elementos no CSS e JavaScript. -->
+
+        
+    
+        <img src="img/81ac43525326f6fa80302f983ff71602.jpg" alt="Sua Foto" class="perfil__foto">
+        <h1 class="pefil__nome">Perez_Night</h1>
+        <br>
+        <p class="pefil__descricao">Viver Na Ilusão De Ser Amado<br>é Bem Pior Do Que a Rejeição</p>
+        <br>
+        <a href="mailto:joaopereznight@gmail.com" class="perfil__contato">Entrar em contato</a>
+    </div>
+    <script>
+
+        const perfil = document.getElementById('perfil');
+        // (getElementById) é uma função do JavaScript que busca um elemento HTML
+        perfil.addEventListener('mousemove', function(e) {
+            // (addEventListener) adiciona um evento ao elemento, neste caso, quando o mouse se move sobre ele.
+            const rect = perfil.getBoundingClientRect();
+            // (getBoundingClientRect) obtém as dimensões e a posição do elemento.
+            const x = e.clientX - rect.left; // Posição X do mouse dentro do elemento
+            const y = e.clientY - rect.top; // Posição Y do mouse dentro do elemento
+            const centerX = rect.width / 2; // Centro do elemento em X
+            const centerY = rect.height / 2; // Centro do elemento em Y
+            const moveX = (x - centerX) / centerX; // Movimento relativo do mouse em X
+            const moveY = (y - centerY) / centerY; // Movimento relativo do mouse em Y
+            perfil.style.transform = `perspective(600px) rotateX(${-moveY * 8}deg) rotateY(${moveX * 8}deg) scale(1.04)`;
+            // (style.transform) aplica uma transformação 3D ao elemento, fazendo com que ele gire conforme o movimento do mouse.
+        });
+        perfil.addEventListener('mouseleave', function() {
+            // (mouseleave) é um evento que ocorre quando o mouse sai do elemento.
+            perfil.style.transform = 'none';
+            // (style.transform) reseta a transformação aplicada ao elemento.
+            
+        });
+
+
+
+    </script>
+</body>
+</html>
+
